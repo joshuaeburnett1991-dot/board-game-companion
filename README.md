@@ -1,4 +1,4 @@
-# Board Game Companion — preview 0.3.1
+# Board Game Companion — preview 0.3.3
 Mobile-first installable web app. Static hosting only; no paid AI, API keys, server, or network calls for basic tracking. Dark mode defaults on once during migration and can be switched in Settings. Saved sessions remain local on the device; backups include the additional game sessions.
 
 ## Playable manual guides
@@ -10,6 +10,8 @@ These are early manual guides, not automatic referees or complete character/card
 Search the saved rules and reminders offline. The optional Ask ChatGPT panel copies a game-specific question and opens chatgpt.com separately. Users use their own ChatGPT account and plan, subject to its limits. No AI is embedded; no credentials, prompts, or API charges are handled by this app. Do not add a paid API or backend without explicit approval. A future supported Sign in with ChatGPT integration would require separate registration, eligibility and security review.
 
 ## Deployment and testing
-GitHub Pages: main, root. Open the site online and check Preview 0.3.1, then install from Chrome on Android if desired. Test airplane-mode reload before relying on offline functionality. JavaScript smoke tests passed for the 40 currently implemented game/player-count combinations, including selected action limits, turn transitions, setup, undo/redo, correction panels and help rendering. Tests used a simulated DOM, not a real phone or full playthrough. Public deployment, device storage and offline installation still require verification.
+GitHub Pages: main, root. Open the site online and check Preview 0.3.3, then install from Chrome on Android if desired. Test airplane-mode reload before relying on offline functionality. JavaScript smoke tests passed for the 40 currently implemented game/player-count combinations, including selected action limits, turn transitions, setup, undo/redo, correction panels and help rendering. Tests used a simulated DOM, not a real phone or full playthrough. Public deployment, device storage and offline installation still require verification.
 
 Version 0.3.1: all 11 original Disney/Marvel base villains have concise objective and turn reminders; character selection validates distinct listed villains. Disney original edition remains provisional. Mahjong card-game identity is pending.
+
+Version 0.3.3: Game help navigation opens a local searchable rules dialog and clearly labeled external ChatGPT handoff; no embedded AI. Individual saved sessions can be deleted from Library or Settings, with confirmation and preservation of other games and preferences. Simulated DOM tests passed for deletion isolation. No remote deletion of device storage.
