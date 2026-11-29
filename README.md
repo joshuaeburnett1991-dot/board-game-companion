@@ -1,4 +1,4 @@
-# Board Game Companion — preview 0.4.1
+# Board Game Companion — preview 0.5.0
 Mobile-first installable web app. Static hosting only; no paid AI, API keys, server, or network calls for basic tracking. Dark mode defaults on once during migration and can be switched in Settings. Saved sessions remain local on the device; backups include the additional game sessions.
 
 ## Playable manual guides
@@ -48,3 +48,10 @@ The installed v0.4.1 application remains the stable baseline. The following is t
 - GitHub Pages is static hosting: https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
 - Google AI Studio Build is optional development tooling, not a requirement or free production backend: https://ai.google.dev/gemini-api/docs/aistudio-build-mode
 - Firebase Console project creation, anonymous authentication, database provisioning and deployment of tested restrictive rules require project-owner configuration/access. No Firebase project or billing created by this roadmap.
+
+## Release 0.5.0 — photo intake and simplified play (2026-11-29)
+- 37 library entries (15 existing, 22 added including standard playing cards). 17 preliminary interactive guides: original 14 plus Blank Slate, Herd Mentality and Ransom Notes. The remaining 19 new entries are reference-only, not completed game engines. Mahjong is identified as a floral 152-card set, but the instructions/ruleset are pending. Unidentified or partly obscured boxes and standalone puzzles are excluded pending clarification. Adult games have no reproduced prompt cards.
+- New guides support manual scores and simultaneous round guidance; physical score awards, judge/Selector rotation, Pink Cow and ties remain manual. Publisher references: https://theop.games/products/blank-slate ; https://bigpotato.com/en-ca/blogs/how-to-play/herd-mentality ; https://www.veryspecialgames.com/pages/ransom-notes-faq .
+- Searchable library; expanded Command of Nature FAQ with eight recent questions, explicit interpretation labels for unsettled card timing, Torrent naming, undo/redo visible near top, optional combat tracker under Optional tools, named action choices in Learning mode only; guided mode records one action with a single button. Wide screen layout improved but full tabletop mode not yet implemented.
+- Simulated DOM smoke tests passed for all 22 new library selections, assistant selection, largest player counts for three new guides, round transitions and undo/redo, FAQ count and optional combat controls. Not full playthroughs or real-device tests. Deployment not independently verified.
+- Firebase remains unconfigured and multiplayer disabled. Owner should create Spark project, register Web app, enable Anonymous Authentication, create Realtime Database in Locked mode, then provide ordinary web config. No password, admin key, service account, billing or unrestricted rules. Security rules and multiplayer implementation/testing remain pending.
