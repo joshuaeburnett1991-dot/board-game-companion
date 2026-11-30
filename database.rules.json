@@ -1,0 +1,82 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        ".read": "auth != null && data.child('createdAt').val() + 86400000 > now && (data.child('host').val() === auth.uid || data.child('guest/uid').val() === auth.uid)",
+        ".write": "auth != null && ((!data.exists() && $code.matches(/^[A-HJ-NP-Z2-9]{16}$/) && newData.child('host').val() === auth.uid && !newData.child('guest').exists() && !newData.child('requests').exists()) || (data.child('host').val() === auth.uid && !newData.exists()))",
+        ".validate": "newData.hasChildren(['host','hostName','createdAt','state'])",
+        "host": {
+          ".validate": "newData.val() === auth.uid"
+        },
+        "hostName": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "requests": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid && root.child('rooms').child($code).child('createdAt').val() + 86400000 > now",
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($code).child('host').exists() && root.child('rooms').child($code).child('host').val() !== auth.uid && root.child('rooms').child($code).child('createdAt').val() + 86400000 > now && !root.child('rooms').child($code).child('guest').exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['name'])",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "guest": {
+          ".write": "auth != null && data.parent().child('host').val() === auth.uid && data.parent().child('createdAt').val() + 86400000 > now && !data.exists() && newData.child('uid').isString() && newData.child('uid').val().matches(/^[A-Za-z0-9_-]{1,128}$/) && data.parent().child('requests').child(newData.child('uid').val()).exists() && newData.child('name').val() === data.parent().child('requests').child(newData.child('uid').val()).child('name').val()",
+          ".validate": "newData.hasChildren(['uid','name'])",
+          "uid": {
+            ".validate": "newData.isString()"
+          },
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "state": {
+          ".write": "auth != null && data.parent().child('createdAt').val() + 86400000 > now && newData.exists() && (data.parent().child('host').val() === auth.uid || (data.parent().child('guest/uid').val() === auth.uid && data.child('activeSeat').val() === 1 && data.child('paused').val() === false && newData.child('paused').val() === false && (((data.child('phase').val() < 3 && newData.child('phase').val() === data.child('phase').val() + 1 && newData.child('activeSeat').val() === data.child('activeSeat').val() && newData.child('round').val() === data.child('round').val() && newData.child('ap').val() === data.child('ap').val() || data.child('phase').val() === 3 && newData.child('phase').val() === 0 && newData.child('activeSeat').val() === 1 - data.child('activeSeat').val() && newData.child('round').val() === data.child('round').val() + data.child('activeSeat').val() && newData.child('ap').val() === 4) && newData.child('gold0').val() === data.child('gold0').val() && newData.child('gold1').val() === data.child('gold1').val()) || (data.child('phase').val() === 1 && newData.child('ap').val() === data.child('ap').val() - 1 && newData.child('activeSeat').val() === data.child('activeSeat').val() && newData.child('round').val() === data.child('round').val() && newData.child('phase').val() === data.child('phase').val() && newData.child('gold0').val() === data.child('gold0').val() && newData.child('gold1').val() === data.child('gold1').val()) || (data.child('phase').val() === 2 && newData.child('activeSeat').val() === data.child('activeSeat').val() && newData.child('round').val() === data.child('round').val() && newData.child('phase').val() === data.child('phase').val() && newData.child('ap').val() === data.child('ap').val() && ((data.child('activeSeat').val() === 0 && (newData.child('gold0').val() === data.child('gold0').val() + 1 || newData.child('gold0').val() === data.child('gold0').val() - 1) && newData.child('gold1').val() === data.child('gold1').val()) || (data.child('activeSeat').val() === 1 && (newData.child('gold1').val() === data.child('gold1').val() + 1 || newData.child('gold1').val() === data.child('gold1').val() - 1) && newData.child('gold0').val() === data.child('gold0').val()))))))",
+          ".validate": "newData.hasChildren(['revision','activeSeat','round','phase','ap','gold0','gold1','paused']) && (data.exists() && newData.child('revision').val() === data.child('revision').val() + 1 || !data.exists() && newData.child('revision').val() === 0 && newData.child('activeSeat').val() === 0 && newData.child('round').val() === 1 && newData.child('phase').val() === 0 && newData.child('ap').val() === 4 && newData.child('gold0').val() === 0 && newData.child('gold1').val() === 3 && newData.child('paused').val() === false)",
+          "revision": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000000"
+          },
+          "activeSeat": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1"
+          },
+          "round": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 9999"
+          },
+          "phase": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 3"
+          },
+          "ap": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 4"
+          },
+          "gold0": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 12"
+          },
+          "gold1": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 12"
+          },
+          "paused": {
+            ".validate": "newData.isBoolean()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
