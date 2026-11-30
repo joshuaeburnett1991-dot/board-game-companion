@@ -60,16 +60,14 @@ The installed v0.4.1 application remains the stable baseline. The following is t
 Actual dropdowns with unique selection for Disney/Marvel Villainous, X-Men, Rivals side, and Happy Little Dinosaurs. Occupied choices swap between seats; invalid/duplicate rosters cannot start a new game. X-Men adds opposing villain choice and rejects same Anti-Hero on both sides. Happy Little Dinosaurs roster verified against publisher rulebook: Nervous Rex, Bad Luck Bronto, Cry Ceratops, Stego. Two-player deck removal before dealing; tie, scoring, and timing reminders expanded. Six reference pages updated with more specific publisher links and edition cautions. Sources: https://unstablegameswiki.com/images/3/31/Happy_Little_Dinosaurs-Rules_v5.pdf ; https://resources.cmon.com/Marvel_United_X-Men_Rulebook.pdf . PDF text reviewed; web page-image retrieval failed. Simulated DOM tests passed; actual device and full playthrough tests pending. No additional full interactive guides in this release. Reference-only games still need research and edition verification. Firebase not provisioned; no billing authorized.
 
 
-## Multiplayer pilot and tabletop preview
+## Command of Nature multiplayer pilot and visual refresh
 
-Firebase project `board-game-companion-86d3f` is on Spark. The Board Game Companion Web app is registered, Anonymous Authentication is enabled, and the Realtime Database in `us-central1` is initialized with all client reads and writes denied. Current public hosting remains GitHub Pages. This supersedes the earlier provisioning status above.
+The game library and gameplay panels use the existing locally bundled illustrations. The multiplayer entry point is **Play Command of Nature online** in the library. The online pilot supports the two-player base game and synchronizes turn, phase, action points, and gold. The host approves one guest, can pause play, can correct shared state, and can advance for a disconnected player. Use the same browser profile to resume a room. Rooms expire after 24 hours. Room expiry stops normal access and does not delete records.
 
-This preview branch refreshes the library cards, headings, and gameplay panel hierarchy using the existing offline assets. Browser and installed-PWA checks are pending.
+Firebase project `board-game-companion-86d3f` runs on Spark. It has the registered web app, anonymous sign-in, and the Realtime Database in `us-central1`. The database rules deny reads and writes by default outside the narrowly scoped room operations. The web app remains on GitHub Pages.
 
-The multiplayer release gate remains open:
+Verification: Firebase emulator checks passed for admission, isolation, turn updates, stale revisions, pause, host corrections, and host-only deletion. Two browser sessions connected to the emulators and demonstrated room creation, request/approval, synchronized gameplay, reload recovery, pause, and correction. The game library reloaded from its service worker with the preview server stopped and preserved a local saved game across another reload.
 
-- Implement two-seat base Command of Nature first, with host-approved seats and unlisted room codes.
-- Add versioned turn and shared-counter updates, reconnect to the last accepted state, and host pause, correction, and advance controls.
-- Validate room isolation, membership, active-seat writes, host permissions, stale revisions, and expiry in the emulator before connecting clients to the live database.
-- Test two independent browser sessions, network loss and refresh, phone layouts, and offline play and saves before merging for Pages.
-- Add four-player team play and other game-specific turn or round models after the pilot.
+For local development, start Firebase Authentication and Realtime Database emulators with project ID `board-game-companion-86d3f`, then serve this directory over HTTP on localhost. Run `node room-emulator.test.mjs` against the running emulators. Never run the test against a live database.
+
+Still outstanding: four-player team rooms, other game-specific room adapters, automatic record cleanup on Spark or a manual maintenance procedure, stronger reconnect coverage on physical devices, and full game and edition validation.
