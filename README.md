@@ -58,3 +58,18 @@ The installed v0.4.1 application remains the stable baseline. The following is t
 
 ## Release 0.5.2 — character selection and source review
 Actual dropdowns with unique selection for Disney/Marvel Villainous, X-Men, Rivals side, and Happy Little Dinosaurs. Occupied choices swap between seats; invalid/duplicate rosters cannot start a new game. X-Men adds opposing villain choice and rejects same Anti-Hero on both sides. Happy Little Dinosaurs roster verified against publisher rulebook: Nervous Rex, Bad Luck Bronto, Cry Ceratops, Stego. Two-player deck removal before dealing; tie, scoring, and timing reminders expanded. Six reference pages updated with more specific publisher links and edition cautions. Sources: https://unstablegameswiki.com/images/3/31/Happy_Little_Dinosaurs-Rules_v5.pdf ; https://resources.cmon.com/Marvel_United_X-Men_Rulebook.pdf . PDF text reviewed; web page-image retrieval failed. Simulated DOM tests passed; actual device and full playthrough tests pending. No additional full interactive guides in this release. Reference-only games still need research and edition verification. Firebase not provisioned; no billing authorized.
+
+
+## Multiplayer pilot and tabletop preview
+
+Firebase project `board-game-companion-86d3f` is on Spark. The Board Game Companion Web app is registered, Anonymous Authentication is enabled, and the Realtime Database in `us-central1` is initialized with all client reads and writes denied. Current public hosting remains GitHub Pages. This supersedes the earlier provisioning status above.
+
+This preview branch refreshes the library cards, headings, and gameplay panel hierarchy using the existing offline assets. Browser and installed-PWA checks are pending.
+
+The multiplayer release gate remains open:
+
+- Implement two-seat base Command of Nature first, with host-approved seats and unlisted room codes.
+- Add versioned turn and shared-counter updates, reconnect to the last accepted state, and host pause, correction, and advance controls.
+- Validate room isolation, membership, active-seat writes, host permissions, stale revisions, and expiry in the emulator before connecting clients to the live database.
+- Test two independent browser sessions, network loss and refresh, phone layouts, and offline play and saves before merging for Pages.
+- Add four-player team play and other game-specific turn or round models after the pilot.
