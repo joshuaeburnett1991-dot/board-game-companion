@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Command of Nature Rooms · Board Game Companion</title>
+<style>
+:root{color-scheme:dark;font:17px/1.5 system-ui,sans-serif;background:#1c1a17;color:#fff4e2}
+body{max-width:760px;margin:auto;padding:24px 16px 64px}
+a{color:#bbdcb2} h1{font:clamp(2rem,8vw,3.4rem)/1.05 Georgia,serif;margin-bottom:8px}
+section,form{background:#26231e;border:1px solid #514638;border-radius:18px;padding:18px;margin-block:14px}
+#table{border-left:5px solid #aaca9d} #code{font:700 1.3rem monospace;overflow-wrap:anywhere;color:#f2d7a0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{display:grid;gap:4px;margin-block:10px} input,select,button{font:inherit;color:inherit;min-height:44px;border:1px solid #796b59;border-radius:9px;background:#312c24;padding:6px 10px;box-sizing:border-box}
+button{cursor:pointer} button:disabled{opacity:.5;cursor:default}.primary{background:#b8d4a9;color:#1c2a1a;border-color:transparent;font-weight:750}
+:focus-visible{outline:3px solid #eab967;outline-offset:3px}
+output{display:block;color:#f2d7a0;min-height:1.5em}
+[hidden]{display:none!important}
+</style>
+<main>
+<a href="./">Game library</a>
+<h1>Command of Nature</h1>
+<p>Online room · Base game · 2 players</p>
+<p id="connection" role="status">Connecting…</p>
+<output id="notice" aria-live="polite"></output>
+<form id="lobby">
+  <label>Display name<input id="alias" maxlength="24" autocomplete="off"></label>
+  <label>Room code<input id="invite" maxlength="24" autocapitalize="characters" autocomplete="off"></label>
+  <div class="row"><button class="primary" id="create" type="button" disabled>Create room</button><button id="join" disabled>Request a seat</button><button id="resume" type="button" disabled>Resume room</button></div>
+</form>
+<section id="room" hidden>
+  <h2>Room code</h2><p id="code"></p>
+  <div class="row"><button id="copy">Copy code</button><button id="leave">Leave this screen</button></div>
+  <p id="waiting"></p><div id="requests"></div>
+  <section id="table" hidden>
+    <h2 id="turn"></h2><p id="phase"></p><p id="counters"></p>
+    <div class="row">
+      <button id="advance" class="primary">Next phase</button>
+      <button id="spend">Spend 1 AP</button>
+      <button id="addGold">Add gold</button>
+      <button id="removeGold">Remove gold</button>
+      <button id="pause">Pause room</button>
+    </div>
+    <details id="corrections">
+      <summary>Host corrections</summary>
+      <form id="correct">
+        <label>Active seat<select name="activeSeat"><option value="0">Host</option><option value="1">Guest</option></select></label>
+        <label>Round<input name="round" type="number" min="1" max="9999" required></label>
+        <label>Phase<select name="phase"><option value="0">Daybreak</option><option value="1">Actions</option><option value="2">Markets</option><option value="3">Hand cleanup</option></select></label>
+        <label>Action points<input name="ap" type="number" min="0" max="4" required></label>
+        <label>Host gold<input name="gold0" type="number" min="0" max="12" required></label>
+        <label>Guest gold<input name="gold1" type="number" min="0" max="12" required></label>
+        <button id="apply">Apply correction</button>
+      </form>
+    </details>
+  </section>
+</section>
+</main>
+<script type="module" src="./rooms.mjs"></script>
+</html>
