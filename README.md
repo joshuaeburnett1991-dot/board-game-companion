@@ -1,4 +1,4 @@
-# Board Game Companion — preview 0.5.2
+# Board Game Companion — preview 0.6.1
 Mobile-first installable web app. Static hosting only; no paid AI, API keys, server, or network calls for basic tracking. Dark mode defaults on once during migration and can be switched in Settings. Saved sessions remain local on the device; backups include the additional game sessions.
 
 ## Playable manual guides
@@ -71,3 +71,7 @@ Verification: Firebase emulator checks passed for admission, isolation, turn upd
 For local development, start Firebase Authentication and Realtime Database emulators with project ID `board-game-companion-86d3f`, then serve this directory over HTTP on localhost. Run `node room-emulator.test.mjs` against the running emulators. Never run the test against a live database.
 
 Still outstanding: four-player team rooms, other game-specific room adapters, automatic record cleanup on Spark or a manual maintenance procedure, stronger reconnect coverage on physical devices, and full game and edition validation.
+
+
+## Release 0.6.1 — collection-wide baseline and Claude handoff (2026-12-02)
+Current scope: 44 entries, 19 preliminary interactive guides, 25 quick references/edition-pending. Added Magical Athlete and Second Wind manual race scoreboards plus A Dead Monkey, The Final Protocol, Masters of Crime: Incognito, Heroes of Barcadia and Madcala quick references. Both race guides support official 2–6 counts; combined four-track schedule and untested eight-player house-rule suggestions are labeled separately. All 44 entries have original inline thematic SVG illustrations, not full box art. Existing reference pages have at least concise starting tips where identified; Mahjong ruleset remains unconfirmed. Firebase pilot and existing saved data keys retained. Simulated DOM checks for all selections/art/help, race count variants, race transition and undo/redo passed; live deployment and real-device tests not independently verified. New sources include CMYK, Horrible Guild, Kosmos, Rollacrit, and Madcala rulebook listing. No paid services added. See [CLAUDE_HANDOFF.md](./CLAUDE_HANDOFF.md) for authoritative current development direction, complete manifest, historical decisions, new and future requirements, and acceptance/test criteria. Earlier README sections are historical.
