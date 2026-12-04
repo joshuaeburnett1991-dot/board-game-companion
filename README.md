@@ -1,4 +1,4 @@
-# Board Game Companion — preview 0.6.4
+# Board Game Companion — preview 0.6.5
 Mobile-first installable web app. Static hosting only; no paid AI, API keys, server, or network calls for basic tracking. Dark mode defaults on once during migration and can be switched in Settings. Saved sessions remain local on the device; backups include the additional game sessions.
 
 ## Playable manual guides
@@ -82,3 +82,6 @@ Magical Athlete both entries now support base/Second Wind/combined 2–6 and exp
 Heroes of Barcadia base 6 verified names, manual turn and Power-Up guide, nonalcoholic play option, signature powers pending. Cat & Mouth, Horrible Therapist and Throw Throw Burrito based on publisher manuals reviewed in text and screenshots; Burrito 7–12 requires two boxes, actual round scoring/manual badge/duel resolution remains physical. Teeth Back publisher has 1.0 and 2.0; box revision unresolved. 
 AI: direct Gemini link beside ChatGPT with existing copied context; NOT integrated generation. Firebase AI Logic Gemini Developer API can be used on Spark with free eligible model and App Check. No API key in repo, no billing, no enabling without authenticated console/authorized connector. Use existing project board-game-companion-86d3f; enable Firebase AI Logic with Gemini Developer API on Spark, production App Check for existing web app, choose current free stable model, verify quota and free-tier data handling, implement lazy SDK, restrict scope to rule queries, only send selected game context/user-entered question, no private cards or personal info, offline fallback, rate limit and error handling. See https://firebase.google.com/docs/ai-logic/get-started?platform=web and https://firebase.google.com/docs/ai-logic/pricing . Do not enable paid Google Search grounding or bypass App Check. 
 Tests: simulated DOM checks for 44 backgrounds/art, local intake creation/read/delete and escaping, room link, both 8-player modes (67/72 pools), duplicate race picks, race completion/undo/redo, combined double-racer, Barcadia roster, new party guide largest counts and round changes, Therapist rotation, photo pack matching and preservation. Actual mobile browser, photo decoder/pack upload, physical play, live deployment and room regression still unverified. 
+
+### 0.6.5 correction
+Corrected Blank Slate and Horrible Therapist objective mapping; clarified that both AI links open external services. No live AI integration yet.
