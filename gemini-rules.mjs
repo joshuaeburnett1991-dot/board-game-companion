@@ -5,8 +5,8 @@ const configuration = {
   projectId: 'board-game-companion-86d3f',
   appId: '1:136471129732:web:49fcec594101a0ace05cd1'
 };
-// Public App Check site key. Leave empty until Firebase AI Logic and web attestation are configured.
-const appCheckSiteKey = '';
+// Public App Check site key. Scoped to the production GitHub Pages hostname.
+const appCheckSiteKey = '6LeVHUAuAAAAADDBbu3Ahvnb0cKwedxTZHeYJ2iq';
 let modelPromise;
 async function rulesModel() {
   if (!appCheckSiteKey) throw new Error('Gemini is awaiting project setup. Use the saved rules in the meantime.');
