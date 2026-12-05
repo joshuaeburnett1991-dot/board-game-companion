@@ -22,6 +22,11 @@ const el = id => document.getElementById(id);
 const msg = text => { el('notice').textContent = text; };
 const storageKey = 'bgc-room-code-v1';
 let transport, online = false, busy = false, code = '', room = null;
+const invitedCode = new URLSearchParams(location.hash.slice(1)).get('room');
+const pendingKey = storageKey + '-pending';
+function pending(value) {
+  try { if(value) localStorage.setItem(pendingKey,value); else localStorage.removeItem(pendingKey); } catch {}
+}
 let unsubscribe, approvalTimer, expiresTimer, correctionRevision;
 const controls = ['advance', 'spend', 'addGold', 'removeGold'];
 
@@ -38,6 +43,7 @@ function render() {
   el('room').hidden = !code;
   for (const id of ['create', 'join', 'resume']) el(id).disabled = !online || busy;
   el('leave').disabled = busy;
+  el('resume').hidden = !el('invite').value.trim();
   if (!code) return;
 
   el('code').textContent = code.match(/.{4}/g).join('-');
@@ -90,6 +96,7 @@ function leave() {
   room = null;
   code = '';
   remember('');
+  pending('');
   render();
 }
 
@@ -104,6 +111,7 @@ function watch(requestPending = false) {
       return;
     }
     room = value;
+    pending('');
     remember(target);
     clearTimeout(expiresTimer);
     expiresTimer = setTimeout(() => {
@@ -144,14 +152,21 @@ async function dispatch(type, patch = {}, revision = room?.state.revision) {
 }
 
 el('create').onclick = () => perform(async () => {
-  code = await transport.create(el('alias').value);
+  code = await transport.create(el('alias').value.trim() || 'Host');
   watch();
 });
 el('lobby').onsubmit = event => {
   event.preventDefault();
   perform(async () => {
     const target = parseRoomCode(el('invite').value);
-    await transport.requestSeat(target, el('alias').value);
+    if (await transport.alreadySeated(target)) {
+      code = target;
+      watch();
+      return;
+    }
+    await transport.requestSeat(target, el('alias').value.trim() || 'Guest');
+    remember(target);
+    pending(target);
     code = target;
     watch(true);
   });
@@ -160,7 +175,17 @@ el('resume').onclick = () => perform(async () => {
   code = parseRoomCode(el('invite').value);
   watch();
 });
+el('invite').oninput = render;
 el('leave').onclick = leave;
+const share = document.createElement('button');
+share.textContent = 'Copy guest invite link';
+el('copy').after(share);
+share.onclick = async () => {
+  const invite = new URL(location.href);
+  invite.hash = new URLSearchParams({room:code}).toString();
+  try { await navigator.clipboard.writeText(invite.href); msg('Guest invite link copied.'); }
+  catch { msg(invite.href); }
+};
 el('copy').onclick = async () => {
   try { await navigator.clipboard.writeText(code); msg('Room code copied.'); }
   catch { msg('Select the room code above to copy it.'); }
@@ -196,10 +221,14 @@ connectRooms({ auth, database, signInAnonymously, ref, get, onValue, set, runTra
     });
     try {
       const previous = localStorage.getItem(storageKey);
-      if (previous) {
+      if (invitedCode && parseRoomCode(invitedCode) !== previous) {
+        el('invite').value = parseRoomCode(invitedCode);
+        msg('Your invitation is ready. Choose Request a seat to join.');
+        render();
+      } else if (previous) {
         code = parseRoomCode(previous);
         el('invite').value = code;
-        watch();
+        watch(localStorage.getItem(pendingKey) === code);
       }
     } catch {}
   })
