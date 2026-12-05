@@ -1,7 +1,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, signInAnonymously, connectAuthEmulator } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getDatabase, ref, get, onValue, set, runTransaction, serverTimestamp, connectDatabaseEmulator } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js';
-import { connectRooms, parseRoomCode } from './room-transport.mjs';
+import { connectRooms, parseRoomCode } from './room-transport.mjs?v=invite2';
 import { phases } from './room-state.mjs';
 
 const app = initializeApp({
