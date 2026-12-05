@@ -71,7 +71,7 @@ if(p.judge&&!s.ended)h+='<p class="tip">Current Therapist: '+esc(s.players[s.act
 if(!s.ended){h+='<section class="panel"><div class="steps xsteps">'+p.steps.map((t,i)=>'<div class="step '+(s.phase===i?'on':'')+'">'+(i<s.phase?'✓ ':'')+(i+1)+'. '+esc(t)+'</div>').join('')+'</div>';
 if(s.villain){h+='<h2>Resolve Master Plan</h2><p>Reveal the next Master Plan card and resolve it from top to bottom. Check BAM!, movement, special effects, and overflow.</p>'+btn('Villain finished','xnext','primary full')}
 else if(p.special==='pass'&&all){h+='<h2>Round '+s.round+' complete</h2><p>Everyone passed. Score the round objective. Follow upkeep in the manual.</p><label>Next starting player</label>'+xstarter(s)+(s.round<p.rounds?btn('Start next round','xround','primary full'):btn('Finish game','xend','primary full'))}
-else {h+=villainReminder(s)+'<div class="phasecall"><h2>'+esc(p.steps[s.phase])+'</h2><p>'+esc(p.tips[s.phase])+'</p></div>';
+else {h+=villainReminder(s)+'<div class="phasecall"><h2>'+esc(p.steps[s.phase])+'</h2>'+(data.mode==='Experienced'?'':'<p>'+esc(p.tips[s.phase])+'</p>')+'</div>';
 if(p.special==='united')h+='<div class="tip">Missions: '+s.missions+' · Hero turns since Villain: '+s.heroTurns+' / '+(s.missions?2:3)+'</div>'+btn('Mission completed +1','xmission','tiny')+btn('Switch to Villain turn (manual)','xvillain','tiny');
 if(p.special==='azul'&&s.phase===0)h+=btn('Tiles taken — next player','xazturn','primary full')+btn('All tiles gone — Wall-tiling','xazscore','full');
 else if(p.special==='azul'&&s.phase===2)h+='<label>Who has the starting player marker?</label>'+xstarter(s)+btn('Record starter','xazstarter','full')+btn('Start next round','xnext','primary full')+btn('Finish game if a row is complete','xend','full');
