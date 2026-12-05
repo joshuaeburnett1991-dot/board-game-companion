@@ -85,3 +85,9 @@ Tests: simulated DOM checks for 44 backgrounds/art, local intake creation/read/d
 
 ### 0.6.5 correction
 Corrected Blank Slate and Horrible Therapist objective mapping; clarified that both AI links open external services. No live AI integration yet.
+
+## Learning modes and Gemini draft
+
+The 44 built-in catalog records have Beginner, Guided and Advanced views. Twenty-three titles use interactive tracking. Twenty-one use table-reference guides with edition caveats, setup, first-play instructions and compact reference. For Mahjong, Bible Memory and Playing cards, match the ruleset or identify the particular card game before starting. Official rules are linked where a matching source exists. Art coverage is 40 sourced cover entries with owned photos taking priority and illustrations as fallback. Four entries use the illustration fallback without an owned photo. Player seats show character portraits where verified, character initials or a game icon otherwise.
+
+Open the Game Assistant from the top bar or the Ask Gemini · card photo button on a game screen. Search saved rules offline, or submit a question with an optional photo over the network. The room page has a separate form below the shared controls. The answer is shown in the form, outside room state. Firebase AI Logic uses the Spark project quota, Gemini Developer API and production App Check on the GitHub Pages hostname. Rules texts, card images and game moves are separate inputs. The form sends only the selected game edition, question and optional photo. Production Gemini generation and device-camera behavior remain unverified. No release to the Pages main branch is implied by this draft.
