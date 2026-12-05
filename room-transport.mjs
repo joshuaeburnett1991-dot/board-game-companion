@@ -47,6 +47,16 @@ export async function connectRooms({ auth, database, signInAnonymously, ref, get
       return code;
     },
 
+    async alreadySeated(code) {
+      try {
+        const room = (await get(roomRef(code))).val();
+        return room?.host === uid || room?.guest?.uid === uid;
+      } catch (error) {
+        if (/permission.denied/i.test(error.code || error.message)) return false;
+        throw error;
+      }
+    },
+
     async requestSeat(code, name) {
       requireConnection();
       await set(roomRef(code, '/requests/' + uid), { name: alias(name) });
