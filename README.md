@@ -98,3 +98,10 @@ Open the existing [Board Game Companion](https://joshuaeburnett1991-dot.github.i
 Open a built-in game, choose **Game details / edit**, then **Edit game details**. Add your edition, personal rulebook link, house rules or photo. Personal edits stay in local browser storage and are included in the existing backup export. They don't replace the official guide or change the current session. **Add a game** still creates a separate personal entry; it does not create a researched playable guide automatically.
 
 Beginner remains selected into gameplay. If the manual has already been used to set up, choose **Already set up? Teach me to play** to skip the checklist. Reference-only titles still provide a reading guide, not a turn tracker. The four base Command of Nature Sages have distinct original badges and optional publisher image links on the local player setup screen. No Firebase, AI, or billing changes.
+
+## 0.6.8 — Curated library and three play modes
+The library hides the eleven retired titles, while existing saved sessions are preserved in Settings. **Beginner** teaches at the table with more explanation and optional setup; **Guided** gives shorter prompts; **Advanced** puts the tracker first. Reference-only games still aren't rules engines; in Advanced they have a manual step/round count and private notes. The deeper edition-specific first-play checklists are separate from your match so reading ahead does not change your game.
+
+Playing cards opens a small standard-deck collection (including Euchre, Basic Rummy, Gin and 500 Rummy), with counts, difficulty, variants and game-specific question context. Life in Reterra uses names and optional visual color labels, not character selection. Gemini remains production Firebase AI Logic with no new billing; opening the interface is distinct from verifying a live Gemini answer.
+
+The room recommendations do not enable multiplayer. Production still uses the existing Command of Nature two-player room. See per-game recommendations in the library. Retain private cards and objectives at the table, and do not launch additional rooms before restricted backend rules and multi-client tests pass.
