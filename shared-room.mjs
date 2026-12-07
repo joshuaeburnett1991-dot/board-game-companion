@@ -4,6 +4,12 @@ import { parseRoomCode } from './room-transport.mjs';
 const el = id => document.getElementById(id);
 const say = text => { el('notice').textContent = text; };
 const onEmulators = ['localhost','127.0.0.1','[::1]'].includes(location.hostname) && ['http:','https:'].includes(location.protocol);
+const onProduction = location.protocol==='https:' && location.port==='' &&
+  location.hostname==='joshuaeburnett1991-dot.github.io' && location.pathname==='/board-game-companion/shared-room.html';
+const query = new URLSearchParams(location.search);
+// Deliberately ephemeral: two tabs have independent anonymous auth and room
+// state, even when a browser copies sessionStorage into a duplicated tab.
+const smoke = query.get('smoke')==='ephemeral';
 const storeKey = 'bgc-shared-table-v2';
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const codeForRoom = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), n => alphabet[n&31]).join('');
@@ -14,14 +20,14 @@ const requestName = () => {
   return name;
 };
 let saved = {};
-try { saved=JSON.parse(localStorage.getItem(storeKey)||'{}') || {}; } catch {}
+try { if(!smoke) saved=JSON.parse(localStorage.getItem(storeKey)||'{}') || {}; } catch {}
 if (typeof saved!=='object') saved = {};
 function remember(next) {
   saved = next;
-  try { localStorage.setItem(storeKey, JSON.stringify(next)); } catch {}
+  try { if(!smoke) localStorage.setItem(storeKey, JSON.stringify(next)); } catch {}
 }
-const inviteOption = new URLSearchParams(location.search).get('game');
-let currentStart = inviteOption && Object.hasOwn(ROOM_PROFILES,inviteOption) ? inviteOption : 'disney-villainous';
+const inviteOption = query.get('game');
+const currentStart = inviteOption && Object.hasOwn(ROOM_PROFILES,inviteOption) ? inviteOption : 'disney-villainous';
 function option(value,label) {
   const opt = document.createElement('option');
   opt.value = String(value);
@@ -34,19 +40,31 @@ function selectRows(id,rows,selected) {
   if(selected!==undefined)field.value=String(selected);
 }
 
-async function emulatorPreview() {
+if(onEmulators) {
+  el('preview').textContent='Local preview only. This page connects to the Firebase emulators, not the live database.';
+  el('create').textContent='Create a test room';
+}
+if(smoke && (onProduction||onEmulators)) {
+  const previewNote=document.createElement('span');
+  previewNote.textContent=' Test session: use fictional nicknames. Refreshing this tab resets its identity, so keep it open and have the host close the test room when done.';
+  el('preview').append(previewNote);
+}
+async function startRooms() {
   const sdk = 'https://www.gstatic.com/firebasejs/13.4.0/firebase-';
-  const [{initializeApp}, {getAuth,signInAnonymously,connectAuthEmulator}, d] = await Promise.all(
+  const [{initializeApp}, {getAuth,initializeAuth,inMemoryPersistence,signInAnonymously,connectAuthEmulator}, d] = await Promise.all(
     ['app','auth','database'].map(name=>import(sdk+name+'.js'))
   );
   const app = initializeApp({
-    apiKey:'demo-key',authDomain:'board-game-companion-86d3f.firebaseapp.com',
-    projectId:'board-game-companion-86d3f',databaseURL:'https://board-game-companion-86d3f-default-rtdb.firebaseio.com'
-  },'shared-table-preview');
-  const auth = getAuth(app);
-  connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});
+    apiKey:onEmulators?'demo-key':'AIzaSyAq2UozR84T3-cu7CHw7UfJ-rIc6Hb8uRc',
+    authDomain:'board-game-companion-86d3f.firebaseapp.com',
+    projectId:'board-game-companion-86d3f',
+    databaseURL:'https://board-game-companion-86d3f-default-rtdb.firebaseio.com',
+    appId:'1:136471129732:web:49fcec594101a0ace05cd1'
+  },onEmulators?'shared-table-preview':smoke?'shared-table-smoke':'shared-table-live');
+  const auth = smoke ? initializeAuth(app,{persistence:inMemoryPersistence}) : getAuth(app);
+  if(onEmulators)connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});
   const db = d.getDatabase(app);
-  d.connectDatabaseEmulator(db,'127.0.0.1',9000);
+  if(onEmulators)d.connectDatabaseEmulator(db,'127.0.0.1',9000);
   await auth.authStateReady();
   const uid = (auth.currentUser || (await signInAnonymously(auth)).user).uid;
 
@@ -104,7 +122,9 @@ async function emulatorPreview() {
     if(!rows.childElementCount)rows.textContent='No pending requests.';
   }
   function render() {
-    el('connection').textContent=connected?'Connected to local emulators.':'Waiting for local emulators…';
+    el('connection').textContent=onEmulators
+      ? (connected?'Connected to local emulators.':'Waiting for local emulators…')
+      : (connected?'Connected':'Connecting or reconnecting…');
     el('lobby').hidden=Boolean(room);
     el('room').hidden=!room;
     for(const id of ['create','join','resume'])el(id).disabled=!available();
@@ -168,13 +188,13 @@ async function emulatorPreview() {
       const next=snap.val();
       if(!next||!validSharedTurn(next.state)||!Number.isFinite(next.createdAt))return openLobby('This room is unavailable or has closed.');
       const remaining=next.createdAt+86400000-Date.now();
-      if(remaining<=0)return openLobby('This test room has expired.');
+      if(remaining<=0)return openLobby('This room has expired.');
       clearTimeout(expiry);
-      expiry=setTimeout(()=>openLobby('This test room has expired.'),remaining);
+      expiry=setTimeout(()=>openLobby('This room has expired.'),remaining);
       room=next;remember({code:target});say('');render();
     },()=>{
       if(code!==target)return;
-      openLobby(fallBack?'Room access is not active yet. Request a seat if you have an invite.':'The room closed or access expired.');
+      openLobby(fallBack&&!room?'Room access is not active yet. Request a seat if you have an invite.':'The room closed or access expired.');
       el('invite').value=target;
     });
   }
@@ -243,22 +263,23 @@ async function emulatorPreview() {
     el('invite').value=previous;
   };
   el('remove').onclick=()=>act(async()=>{
-    if(!host()||!confirm('Close this test room for everyone?'))return;
+    if(!host()||!confirm('Close this room for everyone?'))return;
     await d.set(rootRef(code),null);openLobby('Room closed.');
   });
   el('copy').onclick=async()=>{
     const invite=new URL(location.pathname,location.origin);
+    if(smoke)invite.searchParams.set('smoke','ephemeral');
     invite.hash=new URLSearchParams({room:code}).toString();
     try {await navigator.clipboard.writeText(invite.href);say('Invite link copied.');}
     catch {say('Copy the displayed room code to share it.');}
   };
   render();
 }
-if (!onEmulators) {
-  el('connection').textContent='Preview controls are disabled here. Use the Game library to return to the live app.';
+if (!onEmulators && !onProduction) {
+  el('connection').textContent='Rooms are disabled on this copy. Open the official Board Game Companion site to use online rooms.';
 } else {
-  emulatorPreview().catch(error=>{
-    el('connection').textContent='Could not connect to the local Firebase emulators.';
-    say(error.message||'Start both local emulators before opening this preview.');
+  startRooms().catch(()=>{
+    el('connection').textContent=onEmulators?'Could not connect to the local Firebase emulators.':'Could not connect to online rooms.';
+    say(onEmulators?'Start both local emulators before opening this preview.':'Reload once when you are online, or use the local game guide.');
   });
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Shared table preview · Board Game Companion</title>
+<title>Shared table rooms · Board Game Companion</title>
 <style>
 :root{color-scheme:dark;font:17px/1.5 system-ui,sans-serif;background:#1c1a17;color:#fff4e2}
 body{max-width:730px;margin:auto;padding:22px 16px 60px}
@@ -23,15 +23,15 @@ button{cursor:pointer} button:disabled{opacity:.48;cursor:default}.primary{backg
 </head>
 <body><main>
 <a href="./">Game library</a>
-<h1>Shared table preview</h1>
-<p id="preview"><strong>Preview only.</strong> These additional online rooms have not been launched. This page can use local Firebase emulators only; it never writes to the live database.</p>
-<p id="connection" role="status">Checking preview availability…</p>
+<h1>Shared table rooms</h1>
+<p id="preview">Share the public turn and phase with your table. Use a nickname. Each player needs an invite and host approval.</p>
+<p id="connection" role="status">Connecting…</p>
 <p id="notice" role="status" aria-live="polite"></p>
 <form id="lobby" hidden>
   <label>Display name<input id="alias" maxlength="24" autocomplete="off" required></label>
   <label>Game and edition<select id="game"></select></label>
   <label>Seats including host<select id="seats"></select></label>
-  <button class="primary" id="create" type="button" disabled>Create a test room</button>
+  <button class="primary" id="create" type="button" disabled>Create a room</button>
   <label>Room code<input id="invite" maxlength="24" autocapitalize="characters" autocomplete="off"></label>
   <div class="row"><button id="join" type="button" disabled>Request a seat</button><button id="resume" type="button" disabled>Resume or check approval</button></div>
 </form>
