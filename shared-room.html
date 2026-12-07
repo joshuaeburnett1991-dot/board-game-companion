@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shared table rooms · Board Game Companion</title>
+<style>
+:root{color-scheme:dark;font:17px/1.5 system-ui,sans-serif;background:#1c1a17;color:#fff4e2}
+body{max-width:730px;margin:auto;padding:22px 16px 60px}
+a{color:#c3dfba} h1{margin:.4em 0 .15em;font:clamp(2rem,8vw,3.2rem)/1.05 Georgia,serif}
+h2{margin:.15em 0 .4em} p{margin:.5em 0}
+section,form{background:#26231e;border:1px solid #514638;border-radius:16px;padding:15px;margin-block:12px}
+[hidden]{display:none!important} .row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+label{display:grid;gap:3px;margin-block:8px} button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border:1px solid #796b59;border-radius:9px;background:#312c24;padding:6px 10px;box-sizing:border-box}
+button{cursor:pointer} button:disabled{opacity:.48;cursor:default}.primary{background:#b8d4a9;color:#1c2a1a;border-color:transparent;font-weight:750}
+:focus-visible{outline:3px solid #eab967;outline-offset:3px}
+#notice,#code{color:#f2d7a0} #code{font:700 1.25rem monospace;overflow-wrap:anywhere}
+#preview{border-left:4px solid #eab967;padding-left:10px} #turn{font-size:1.6rem}
+#members li{margin:.2em 0} #members [aria-current]{font-weight:750;color:#c3dfba}
+#requests p{padding:8px 0;border-bottom:1px solid #514638}
+</style>
+</head>
+<body><main>
+<a href="./">Game library</a>
+<h1>Shared table rooms</h1>
+<p id="preview">Share the public turn and phase with your table. Use a nickname. Each player needs an invite and host approval.</p>
+<p id="connection" role="status">Connecting…</p>
+<p id="notice" role="status" aria-live="polite"></p>
+<form id="lobby" hidden>
+  <label>Display name<input id="alias" maxlength="24" autocomplete="off" required></label>
+  <label>Game and edition<select id="game"></select></label>
+  <label>Seats including host<select id="seats"></select></label>
+  <button class="primary" id="create" type="button" disabled>Create a room</button>
+  <label>Room code<input id="invite" maxlength="24" autocapitalize="characters" autocomplete="off"></label>
+  <div class="row"><button id="join" type="button" disabled>Request a seat</button><button id="resume" type="button" disabled>Resume or check approval</button></div>
+</form>
+<section id="room" hidden>
+  <h2 id="roomGame"></h2><p id="edition"></p><p id="recommendation"></p>
+  <p><a id="manual" target="_blank" rel="noopener noreferrer">Publisher rules ↗</a></p>
+  <p>Invite code: <span id="code"></span></p>
+  <div class="row"><button id="copy">Copy invite link</button><button id="leave">Leave this screen</button><button id="remove" hidden>Close room for everyone</button></div>
+  <section id="table">
+    <p id="round"></p><p id="turn"></p><p id="phase"></p>
+    <ol id="members" aria-label="Room seats"></ol>
+    <p id="hostStatus"></p>
+    <div id="requests" hidden><h2>Seat requests</h2><div id="requestRows"></div></div>
+    <div id="hostControls" hidden>
+      <div class="row"><button id="advance" class="primary" hidden>End turn</button><button id="pause">Pause room</button></div>
+      <form id="cursor">
+        <h2>Set the table marker</h2>
+        <label>Round or cycle<input id="cursorRound" type="number" min="1" max="9999" required></label>
+        <label>Phase<select id="cursorPhase"></select></label>
+        <label id="cursorSeatLabel">Active player<select id="cursorSeat"></select></label>
+        <button id="apply" type="submit">Save table marker</button>
+      </form>
+    </div>
+    <p>Only the public turn, phase, seating and round sync. This is not a referee or scoring engine. Keep hands, objectives and card decisions at the table.</p>
+  </section>
+  <div id="roomHelp"></div>
+</section>
+</main>
+<script type="module" src="./gemini-rules.mjs"></script>
+<script type="module" src="./shared-room.mjs"></script>
+</body></html>
