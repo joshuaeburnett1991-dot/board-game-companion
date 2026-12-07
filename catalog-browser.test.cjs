@@ -27,6 +27,19 @@ const server = http.createServer(async (req,res) => {
  await p.goto(base);
  for (const id of [16,17,18,19,20,22,23,24,25,26,31]) assert.equal(await p.locator('button[data-act="game:'+id+'"]').count(),0);
  assert.equal(await p.locator('button[data-act="game:15"]').count(),1);
+ const shared={1:'disney-villainous',2:'marvel-villainous',3:'xmen-united',4:'star-wars-rivals',5:'wyrmspan',8:'ticket-to-ride-usa',9:'happy-little-dinosaurs'};
+ for(const [index,slug] of Object.entries(shared)){
+   await click('game:'+index);
+   assert.equal(await p.locator('a[href="./shared-room.html?game='+slug+'"]').count(),1);
+   await p.locator('#home').click();
+ }
+ for(const index of [7,10,12]){
+   await click('game:'+index);
+   assert.equal(await p.locator('a[href^="./shared-room.html"]').count(),0);
+   await p.locator('#home').click();
+ }
+ assert.equal(await p.locator('a[href="./rooms.html"]').count(),1);
+
  await click('game:36'); assert.equal(await p.getByRole('heading',{name:'Euchre',exact:true}).count(),1);
  await p.locator('#standardCardGame').selectOption({label:await p.locator('#standardCardGame option').filter({hasText:'Basic Rummy'}).textContent()});
  assert.equal(await p.getByRole('heading',{name:'Basic Rummy',exact:true}).count(),1);
