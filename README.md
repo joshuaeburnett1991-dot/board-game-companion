@@ -104,4 +104,7 @@ The library hides the eleven retired titles, while existing saved sessions are p
 
 Playing cards opens a small standard-deck collection (including Euchre, Basic Rummy, Gin and 500 Rummy), with counts, difficulty, variants and game-specific question context. Life in Reterra uses names and optional visual color labels, not character selection. Gemini remains production Firebase AI Logic with no new billing; opening the interface is distinct from verifying a live Gemini answer.
 
-The room recommendations do not enable multiplayer. Production still uses the existing Command of Nature two-player room. See per-game recommendations in the library. Retain private cards and objectives at the table, and do not launch additional rooms before restricted backend rules and multi-client tests pass.
+In 0.6.8, recommendations were planning only. See the 0.6.9 release below for the live supported room list. Retain private cards and objectives at the table.
+
+## 0.6.9 — Shared table rooms
+Open a supported title and choose **Create or join a shared room**, or open the room picker from the library. Seven exact-edition profiles share public turn, round and phase markers. The host approves seats and controls updates; private cards and gameplay stay at the table. The original Command of Nature room is independent and unchanged. See [Shared table rooms](SHARED_ROOMS.md). No billing changes.
